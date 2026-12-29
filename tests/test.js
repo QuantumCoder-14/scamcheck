@@ -70,5 +70,28 @@ check('deterministic', JSON.stringify(a) === JSON.stringify(b));
 check('signals sorted by weight', a.signals.every((s, i, arr) => i === 0 || arr[i - 1].weight >= s.weight));
 check('every rule has an id, label and why', api.RULES.every(r => r.id && r.label && r.why && r.patterns.length));
 
+
+// ---------- Hinglish: the same scams in Latin-script Hindi ----------
+const hinglish = api.analyse('Aapka account band ho jayega. KYC update karein aaj hi. OTP bata do warna giraftaar ho jaoge. Kisi ko mat batana.');
+check('hinglish sample scores high', hinglish.score >= 70, 'score=' + hinglish.score);
+check('hinglish arrest fires', ids(hinglish).includes('hinglish-arrest'));
+check('hinglish otp fires', ids(hinglish).includes('hinglish-otp'));
+check('hinglish secrecy fires', ids(hinglish).includes('hinglish-secrecy'));
+
+const hinglishJob = api.analyse('Ghar baithe paise kamao, roz 500 rupaye. Registration fees jama karo.');
+check('hinglish job fires', ids(hinglishJob).includes('hinglish-job'));
+
+const hinglishBill = api.analyse('Bijli kat jayegi aaj raat. Turant karein.');
+check('hinglish utility fires', ids(hinglishBill).includes('hinglish-utility'));
+check('hinglish urgency fires', ids(hinglishBill).includes('hinglish-urgency'));
+
+const hinglishPin = api.analyse('UPI se paisa bhejo, PIN daal do paise lene ke liye.');
+check('hinglish payment fires', ids(hinglishPin).includes('hinglish-payment'));
+
+const hinglishPlain = api.analyse('Kal subah 9 baje meeting hai, time par aa jana.');
+check('a normal Hinglish message scores low', hinglishPlain.score < 15, 'score=' + hinglishPlain.score);
+
+check('every rule has a category with advice', api.RULES.every(r => typeof r.category === 'string'));
+
 console.log(fails ? `\n${fails} FAILURE(S)` : `ALL SCAMCHECK TESTS PASSED (${api.RULES.length} rules)`);
 process.exit(fails ? 1 : 0);

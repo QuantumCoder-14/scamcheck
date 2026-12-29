@@ -90,3 +90,10 @@ what makes a UPI transaction reversible.
 ## Licence
 
 MIT with Commons Clause. Copyright (c) 2026 Siddhant Neekhra. See [LICENSE.md](LICENSE.md).
+
+## What changed in 1.1
+
+**Hinglish rules.** The same scams arrive in Latin-script Hindi — `KYC update karein`,
+`OTP bata do`, `account band ho jayega`, `kisi ko mat batana`, `ghar baithe paise kamao`,
+`bijli kat jayegi`. Nine new rule groups cover impersonation, banking, jobs, prizes, utilities,
+payments and urgency in Hinglish, alongside the English ones. 30 rules in total.
